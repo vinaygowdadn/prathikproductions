@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prathik Productions® — Bangalore · Live Experiences & Event Production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#080808;
+  --dark:#0f0f0f;
+  --card:#141414;
+  --border:#1e1e1e;
+  --amber:#e8a020;
+  --amber-dim:#b87d18;
+  --amber-glow:rgba(232,160,32,0.12);
+  --white:#f5f0e8;
+  --mid:#6a6560;
+  --faint:#2a2620;
+  --ff-display:'Cormorant Garamond',serif;
+  --ff-sans:'Syne',sans-serif;
+  --ff-mono:'Space Mono',monospace;
+}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--black);color:var(--white);font-family:var(--ff-sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+/* ── GRAIN OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:999;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.35;mix-blend-mode:overlay;
+}
+
+/* ── CURSOR ── */
+.cursor{
+  position:fixed;width:8px;height:8px;border-radius:50%;
+  background:var(--amber);pointer-events:none;z-index:9999;
+  transition:transform 0.15s ease,width 0.2s,height 0.2s;
+  transform:translate(-50%,-50%);
+}
+.cursor-ring{
+  position:fixed;width:36px;height:36px;border-radius:50%;
+  border:1px solid rgba(232,160,32,0.4);pointer-events:none;z-index:9998;
+  transition:transform 0.3s ease,width 0.3s,height 0.3s,opacity 0.3s;
+  transform:translate(-50%,-50%);
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 48px;
+  border-bottom:1px solid var(--border);
+  background:rgba(8,8,8,0.88);
+  backdrop-filter:blur(24px);
+}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo-mark{
+  width:32px;height:32px;
+  background:conic-gradient(from 0deg,var(--amber),var(--amber-dim),var(--amber),transparent 60%);
+  border-radius:50%;
+  position:relative;
+  animation:spin 8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.nav-logo-mark::after{
+  content:'';position:absolute;inset:6px;
+  background:var(--black);border-radius:50%;
+}
+.nav-logo-text{font-family:var(--ff-sans);font-size:0.8rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--white);}
+.nav-logo-text span{color:var(--amber);}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{
+  color:var(--mid);font-size:0.7rem;font-weight:500;letter-spacing:2px;
+  padding:8px 20px;text-decoration:none;text-transform:uppercase;
+  transition:color 0.2s;border-right:1px solid var(--border);
+}
+.nav-links li:first-child a{border-left:1px solid var(--border);}
+.nav-links a:hover{color:var(--amber);}
+.nav-cta{
+  font-size:0.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  padding:10px 24px;background:var(--amber);color:var(--black);
+  text-decoration:none;transition:background 0.2s;
+}
+.nav-cta:hover{background:var(--white);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;padding:140px 48px 80px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.hero-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 40%, rgba(232,160,32,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(232,160,32,0.04) 0%, transparent 60%);
+}
+.hero-circles{position:absolute;right:-80px;top:50%;transform:translateY(-50%);opacity:0.06;}
+.hero-circles svg{width:600px;height:600px;}
+.hero-tag-row{display:flex;gap:12px;margin-bottom:48px;}
+.htag{
+  font-family:var(--ff-mono);font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--amber);padding:6px 14px;border:1px solid rgba(232,160,32,0.25);
+}
+.hero-eyebrow{
+  font-family:var(--ff-mono);font-size:0.68rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--mid);margin-bottom:20px;
+}
+.hero-title{
+  font-family:var(--ff-display);
+  font-size:clamp(64px,10vw,148px);
+  line-height:0.92;
+  font-weight:300;
+  letter-spacing:-2px;
+  margin-bottom:48px;
+}
+.hero-title em{font-style:italic;color:var(--amber);}
+.hero-title .outline{
+  -webkit-text-stroke:1px rgba(245,240,232,0.3);color:transparent;
+}
+.hero-bottom{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding-top:40px;border-top:1px solid var(--border);
+}
+.hero-desc{font-size:0.9rem;color:var(--mid);line-height:1.8;font-weight:400;max-width:380px;}
+.hero-stats{display:flex;gap:48px;}
+.hstat-num{font-family:var(--ff-display);font-size:2.8rem;font-weight:300;color:var(--amber);line-height:1;}
+.hstat-label{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-top:4px;}
+.hero-ctas{display:flex;gap:12px;margin-top:24px;}
+.btn{
+  font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;
+  padding:14px 32px;cursor:pointer;font-family:var(--ff-sans);
+  text-decoration:none;display:inline-block;transition:all 0.25s;
+}
+.btn-primary{background:var(--amber);color:var(--black);border:1px solid var(--amber);}
+.btn-primary:hover{background:transparent;color:var(--amber);}
+.btn-ghost{background:transparent;color:var(--mid);border:1px solid var(--border);}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber);}
+
+/* ── TICKER ── */
+.ticker{padding:0;border-bottom:1px solid var(--border);overflow:hidden;white-space:nowrap;background:var(--faint);}
+.ticker-track{display:inline-flex;animation:ticker 30s linear infinite;}
+.ticker-track span{font-family:var(--ff-mono);font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--mid);padding:14px 24px;}
+.ticker-track .dot{color:var(--amber);}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── SEC META ── */
+.sec-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 48px;border-bottom:1px solid var(--border);
+  font-family:var(--ff-mono);font-size:0.62rem;letter-spacing:2px;color:var(--mid);text-transform:uppercase;
+}
+.sec-num{color:var(--amber);}
+
+/* ── SECTION ── */
+section{border-bottom:1px solid var(--border);}
+.label{font-family:var(--ff-mono);font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:32px;}
+.big-heading{
+  font-family:var(--ff-display);font-size:clamp(40px,5.5vw,80px);
+  font-weight:300;line-height:0.95;letter-spacing:-1px;margin-bottom:24px;
+}
+.big-heading em{font-style:italic;color:var(--amber);}
+.big-heading .dim{color:rgba(245,240,232,0.35);}
+.body-text{font-size:0.88rem;color:var(--mid);line-height:1.85;font-weight:400;max-width:440px;}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.about-left{padding:80px 48px;border-right:1px solid var(--border);}
+.about-right{padding:80px 48px;}
+.stat-rows{display:flex;flex-direction:column;margin-top:8px;}
+.stat-row{
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;padding:28px 0;border-bottom:1px solid var(--border);
+  gap:16px;
+}
+.stat-row:first-child{border-top:1px solid var(--border);}
+.stat-num{font-family:var(--ff-display);font-size:4.5rem;font-weight:300;line-height:1;color:var(--amber);}
+.stat-num sup{font-size:2rem;vertical-align:super;}
+.stat-desc{font-size:0.82rem;color:var(--mid);line-height:1.6;}
+
+/* ── SERVICES ── */
+.services-head{padding:48px 48px 0;display:flex;justify-content:space-between;align-items:baseline;}
+.services-count{font-family:var(--ff-mono);font-size:0.8rem;color:var(--amber);font-style:italic;}
+.services-list{padding:0 48px;}
+.svc-row{
+  display:grid;grid-template-columns:56px 1fr 1fr 120px;gap:40px;
+  align-items:start;padding:36px 0;border-top:1px solid var(--border);
+  transition:all 0.2s;cursor:default;
+}
+.svc-row:last-child{border-bottom:1px solid var(--border);}
+.svc-row:hover{background:rgba(232,160,32,0.025);padding-left:8px;}
+.svc-num{font-family:var(--ff-mono);font-size:0.65rem;color:var(--amber);letter-spacing:1px;padding-top:4px;}
+.svc-name{font-family:var(--ff-display);font-size:1.7rem;font-weight:400;letter-spacing:-0.3px;line-height:1.1;}
+.svc-desc{font-size:0.82rem;color:var(--mid);line-height:1.75;padding-top:4px;}
+.svc-tag{font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--amber);text-align:right;padding-top:6px;opacity:0.7;}
+.services-footer{padding:32px 48px 48px;display:flex;justify-content:flex-end;}
+
+/* ── ARTISTS ── */
+.artists-intro{padding:48px 48px 0;}
+.artists-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  padding:32px 48px 48px;gap:1px;background:var(--border);
+}
+.artist-card{
+  background:var(--black);padding:40px 36px;
+  transition:background 0.25s;cursor:default;
+}
+.artist-card:hover{background:var(--card);}
+.artist-initial{
+  font-family:var(--ff-display);font-size:3.5rem;font-weight:300;
+  color:var(--amber);opacity:0.35;line-height:1;margin-bottom:20px;
+}
+.artist-name{font-family:var(--ff-display);font-size:1.5rem;font-weight:400;margin-bottom:6px;}
+.artist-genre{font-family:var(--ff-mono);font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--mid);}
+.artist-note{font-size:0.78rem;color:var(--mid);margin-top:12px;line-height:1.6;font-style:italic;}
+
+/* ── EQUIPMENT ── */
+.equip-intro{padding:48px 48px 0;}
+.equip-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  padding:32px 48px 48px;gap:1px;background:var(--border);
+}
+.equip-card{
+  background:var(--black);padding:36px 28px;
+  display:flex;flex-direction:column;gap:12px;
+  transition:background 0.2s;
+}
+.equip-card:hover{background:var(--card);}
+.equip-brand{font-family:var(--ff-display);font-size:1.35rem;font-weight:600;letter-spacing:-0.3px;}
+.equip-cat{font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--amber);}
+.equip-desc{font-size:0.75rem;color:var(--mid);line-height:1.6;}
+.equip-dot{width:6px;height:6px;background:var(--amber);border-radius:50%;margin-top:8px;}
+
+/* ── GALLERY ── */
+.gallery-intro{padding:48px 48px 0;}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:280px 280px;
+  gap:1px;background:var(--border);
+  padding:32px 48px 48px;
+}
+.gal-cell{
+  background:var(--card);
+  overflow:hidden;position:relative;
+  display:flex;align-items:flex-end;padding:20px;
+}
+.gal-cell.tall{grid-row:1/3;}
+.gal-cell::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 40%,rgba(8,8,8,0.8));
+  z-index:1;
+}
+.gal-bg{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:5rem;opacity:0.12;
+}
+.gal-label{
+  position:relative;z-index:2;
+  font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--mid);
+}
+.gal-title{
+  position:relative;z-index:2;
+  font-family:var(--ff-display);font-size:1.1rem;font-weight:400;
+  color:var(--white);
+}
+.gal-info{z-index:2;position:relative;}
+
+/* ── TESTIMONIALS ── */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);background:var(--border);gap:1px;}
+.test-card{background:var(--black);padding:52px 40px;}
+.test-stars{color:var(--amber);font-size:0.7rem;letter-spacing:3px;margin-bottom:28px;}
+.test-quote{
+  font-family:var(--ff-display);font-style:italic;
+  font-size:1.1rem;line-height:1.7;color:rgba(245,240,232,0.72);
+  margin-bottom:32px;
+}
+.test-rule{width:32px;height:1px;background:var(--amber);margin-bottom:16px;opacity:0.4;}
+.test-author{font-size:0.82rem;font-weight:600;letter-spacing:0.5px;}
+.test-org{font-family:var(--ff-mono);font-size:0.62rem;color:var(--mid);letter-spacing:1px;margin-top:4px;}
+
+/* ── CLIENTS ── */
+.clients-wrap{padding:48px;}
+.clients-label{font-family:var(--ff-mono);font-size:0.62rem;letter-spacing:3px;color:var(--mid);text-transform:uppercase;margin-bottom:40px;}
+.clients-list{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--border);}
+.client-chip{
+  padding:20px 36px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  font-family:var(--ff-display);font-size:1.05rem;font-weight:400;
+  transition:color 0.2s,background 0.2s;cursor:default;
+}
+.client-chip:hover{color:var(--amber);background:var(--amber-glow);}
+
+/* ── FOUNDERS ── */
+.founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.founders-left{padding:80px 48px;border-right:1px solid var(--border);}
+.founders-right{padding:80px 48px;}
+.founder-card{
+  background:var(--card);border:1px solid var(--border);
+  padding:40px 36px;margin-bottom:16px;
+  transition:border-color 0.2s;
+}
+.founder-card:hover{border-color:var(--amber);}
+.founder-name{font-family:var(--ff-display);font-size:1.5rem;font-weight:400;margin-bottom:6px;}
+.founder-title{font-family:var(--ff-mono);font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:16px;}
+.founder-bio{font-size:0.82rem;color:var(--mid);line-height:1.75;}
+
+/* ── PARTNERS ── */
+.partners-intro{padding:48px 48px 0;}
+.partners-track-wrap{overflow:hidden;padding:32px 0;border-top:1px solid var(--border);}
+.partners-track{display:inline-flex;gap:0;animation:pticker 20s linear infinite;}
+.partner-item{
+  font-family:var(--ff-mono);font-size:0.65rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--mid);
+  padding:12px 32px;border-right:1px solid var(--border);
+  white-space:nowrap;transition:color 0.2s;
+}
+.partner-item:hover{color:var(--amber);}
+@keyframes pticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.contact-left{padding:80px 48px;border-right:1px solid var(--border);}
+.contact-right{padding:80px 48px;}
+.contact-form{display:flex;flex-direction:column;gap:0;}
+.form-row{border-bottom:1px solid var(--border);position:relative;}
+.form-row input,.form-row textarea,.form-row select{
+  width:100%;background:transparent;border:none;outline:none;
+  padding:22px 0;color:var(--white);font-family:var(--ff-sans);
+  font-size:0.85rem;font-weight:400;letter-spacing:0.3px;transition:opacity 0.2s;
+}
+.form-row input::placeholder,.form-row textarea::placeholder{color:var(--mid);}
+.form-row select{color:var(--mid);cursor:pointer;appearance:none;}
+.form-row select option{background:var(--black);}
+.form-row textarea{resize:none;height:100px;}
+.form-row::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+  background:var(--amber);transition:width 0.3s;
+}
+.form-row:focus-within::after{width:100%;}
+.form-submit{padding-top:32px;}
+.contact-info{margin-top:48px;display:flex;flex-direction:column;gap:0;}
+.cinfo-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 0;border-bottom:1px solid var(--border);
+  text-decoration:none;color:var(--white);transition:color 0.2s;
+}
+.cinfo-row:first-child{border-top:1px solid var(--border);}
+.cinfo-row:hover{color:var(--amber);}
+.ci-label{font-family:var(--ff-mono);font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--mid);}
+.ci-val{font-size:0.85rem;}
+
+/* ── FOOTER ── */
+footer{padding:80px 48px 40px;}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:80px;}
+.footer-big{
+  font-family:var(--ff-display);font-size:clamp(56px,9vw,128px);
+  font-weight:300;line-height:0.88;letter-spacing:-3px;
+}
+.footer-big em{font-style:italic;color:var(--amber);}
+.footer-big .dim{color:rgba(245,240,232,0.18);}
+.footer-cols{display:flex;gap:80px;}
+.footer-col-label{font-family:var(--ff-mono);font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--mid);margin-bottom:16px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links a{font-size:0.82rem;color:var(--mid);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--amber);}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:24px;border-top:1px solid var(--border);
+  font-family:var(--ff-mono);font-size:0.62rem;color:var(--mid);letter-spacing:1px;
+}
+.footer-bottom span b{color:var(--amber);}
+
+/* ── FAQ ── */
+.faq-wrap{max-width:820px;padding:0 48px 80px;}
+.faq-item{border-top:1px solid var(--border);}
+.faq-item:last-child{border-bottom:1px solid var(--border);}
+.faq-q{
+  width:100%;background:none;border:none;color:var(--white);
+  font-family:var(--ff-sans);font-size:0.88rem;font-weight:500;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 0;cursor:pointer;text-align:left;gap:20px;letter-spacing:0.2px;
+}
+.faq-q:hover{color:var(--amber);}
+.faq-icon{font-size:1.1rem;font-weight:300;flex-shrink:0;color:var(--amber);transition:transform 0.3s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.3s;}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:22px;}
+.faq-a-inner{font-size:0.83rem;color:var(--mid);line-height:1.85;}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.9s ease,transform 0.9s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:0.1s;}
+.reveal-d2{transition-delay:0.2s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  nav{padding:16px 20px;}
+  .nav-links{display:none;}
+  .hero{padding:120px 20px 60px;}
+  .about-grid,.founders-grid,.contact-grid{grid-template-columns:1fr;}
+  .about-left,.about-right,.founders-left,.founders-right,.contact-left,.contact-right{padding:48px 20px;border-right:none;}
+  .sec-meta,.services-head,.services-list,.services-footer,.artists-intro,.equip-intro,.gallery-intro,.clients-wrap,.partners-intro,.faq-wrap,footer{padding-left:20px;padding-right:20px;}
+  .svc-row{grid-template-columns:40px 1fr;gap:16px;}
+  .svc-desc,.svc-tag{display:none;}
+  .artists-grid,.equip-grid{grid-template-columns:1fr 1fr;}
+  .gallery-grid{grid-template-columns:1fr;grid-template-rows:auto;}
+  .gal-cell.tall{grid-row:auto;}
+  .test-grid{grid-template-columns:1fr;}
+  .footer-top{flex-direction:column;gap:48px;}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center;}
+  .hero-stats{gap:24px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curR"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark"></div>
+    <div class="nav-logo-text">Prathik <span>·</span> Productions</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#artists">Artists</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+</nav>
+
+<!-- HERO -->
+<section>
+  <div class="sec-meta">
+    <span><span class="sec-num">PP</span> — Event Production</span>
+    <span>Based in Bangalore, Karnataka</span>
+    <span>Concerts · College Fests · Live Experiences</span>
+  </div>
+  <div class="hero reveal">
+    <div class="hero-bg"></div>
+    <div class="hero-circles">
+      <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="300" cy="300" r="280" stroke="#e8a020" stroke-width="0.5"/>
+        <circle cx="300" cy="300" r="220" stroke="#e8a020" stroke-width="0.5"/>
+        <circle cx="300" cy="300" r="160" stroke="#e8a020" stroke-width="0.5"/>
+        <circle cx="300" cy="300" r="100" stroke="#e8a020" stroke-width="0.5"/>
+        <circle cx="300" cy="300" r="50" stroke="#e8a020" stroke-width="1"/>
+        <path d="M300 20 A280 280 0 0 1 580 300" stroke="#e8a020" stroke-width="1.5"/>
+        <path d="M300 80 A220 220 0 0 1 520 300" stroke="#e8a020" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="hero-tag-row reveal-d1">
+      <span class="htag">25+ Years</span>
+      <span class="htag">South India's Finest</span>
+      <span class="htag">World-Class AV</span>
+    </div>
+    <div class="hero-title">
+  Creating<br>
+  <em>Live.</em><br>
+  <span class="outline">Experiences.</span>
+    </div>
+    <div class="hero-bottom">
+      <div>
+<p class="hero-desc">Bangalore-based event production house crafting concerts, college fests, artist bookings, and unforgettable live experiences across South India.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">Start a Project</a>
+          <a href="#services" class="btn btn-ghost">Our Services</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hstat-num">25<sup>+</sup></div>
+          <div class="hstat-label">Years of Excellence</div>
+        </div>
+        <div>
+          <div class="hstat-num">500<sup>+</sup></div>
+          <div class="hstat-label">Events Executed</div>
+        </div>
+        <div>
+          <div class="hstat-num">5</div>
+          <div class="hstat-label">Integrated Services</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Professional Audio</span><span class="dot">◆</span>
+    <span>Stage Lighting</span><span class="dot">◆</span>
+    <span>Event Production</span><span class="dot">◆</span>
+    <span>Recording Studio</span><span class="dot">◆</span>
+    <span>AV Installations</span><span class="dot">◆</span>
+    <span>Sound Engineering</span><span class="dot">◆</span>
+    <span>Lighting Design</span><span class="dot">◆</span>
+    <span>Concert Production</span><span class="dot">◆</span>
+    <span>Professional Audio</span><span class="dot">◆</span>
+    <span>Stage Lighting</span><span class="dot">◆</span>
+    <span>Event Production</span><span class="dot">◆</span>
+    <span>Recording Studio</span><span class="dot">◆</span>
+    <span>AV Installations</span><span class="dot">◆</span>
+    <span>Sound Engineering</span><span class="dot">◆</span>
+    <span>Lighting Design</span><span class="dot">◆</span>
+    <span>Concert Production</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-meta">
+    <span><span class="sec-num">01</span> — Our Identity</span>
+    <span>About</span>
+    <span>Who We Are</span>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-left">
+      <div class="label">About Prathik Productions</div>
+      <h2 class="big-heading">We create<br><em>atmosphere.</em><br><span class="dim">We engineer</span><br>impact.</h2>
+     <p class="body-text">Born in Bangalore's vibrant cultural scene, Prathik Productions brings together stage production, artist management, and live event direction to create unforgettable experiences across South India.</p>
+    </div>
+    <div class="about-right">
+      <div class="label">By the Numbers</div>
+      <div class="stat-rows">
+        <div class="stat-row">
+          <div><div class="stat-num">25<sup>+</sup></div></div>
+          <div class="stat-desc">Years of proven industry excellence and high-performance delivery across South India</div>
+        </div>
+        <div class="stat-row">
+          <div><div class="stat-num">500<sup>+</sup></div></div>
+          <div class="stat-desc">Events executed — from intimate gatherings to stadium-scale productions</div>
+        </div>
+        <div class="stat-row">
+          <div><div class="stat-num">5</div></div>
+          <div class="stat-desc">Fully integrated service verticals under one roof</div>
+        </div>
+        <div class="stat-row">
+          <div><div class="stat-num">∞</div></div>
+          <div class="stat-desc">Commitment to excellence without compromise</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-meta">
+    <span><span class="sec-num">02</span> — Capabilities</span>
+    <span>What We Do</span>
+    <span>Integrated Services</span>
+  </div>
+  <div class="services-head reveal">
+    <h2 class="big-heading" style="margin:0;">Services</h2>
+    <span class="services-count">(05) Disciplines</span>
+  </div>
+  <div class="services-list reveal">
+    <div class="svc-row">
+      <span class="svc-num">01</span>
+      <span class="svc-name">Professional Audio & Technical Production</span>
+      <span class="svc-desc">High-performance sound reinforcement systems engineered for clarity, depth, and impact — ideal for concerts, corporate gatherings, cultural festivals, and large-scale productions.</span>
+      <span class="svc-tag">Audio</span>
+    </div>
+    <div class="svc-row">
+      <span class="svc-num">02</span>
+      <span class="svc-name">Intelligent Lighting & Structural Solutions</span>
+      <span class="svc-desc">Advanced lighting design, truss systems, and stage production that transform venues into visually captivating environments with refined sophistication.</span>
+      <span class="svc-tag">Lighting</span>
+    </div>
+    <div class="svc-row">
+      <span class="svc-num">03</span>
+      <span class="svc-name">Event Production & Management</span>
+      <span class="svc-desc">End-to-end planning, artist coordination, stage design, branding integration, and full-scale production management — delivered with elegance and efficiency.</span>
+      <span class="svc-tag">Events</span>
+    </div>
+    <div class="svc-row">
+      <span class="svc-num">04</span>
+      <span class="svc-name">Recording Studio & Digital Production</span>
+      <span class="svc-desc">Premium digital recording, mixing, mastering, and voice-over services — ensuring pristine audio quality and studio-grade excellence.</span>
+      <span class="svc-tag">Studio</span>
+    </div>
+    <div class="svc-row">
+      <span class="svc-num">05</span>
+      <span class="svc-name">Sales, Installations & Acoustic Expertise</span>
+      <span class="svc-desc">Customized AV installations for auditoriums, hospitality venues, houses of worship, commercial spaces, and luxury residences — including bespoke home theatre solutions.</span>
+      <span class="svc-tag">Install</span>
+    </div>
+  </div>
+  <div class="services-footer"><a href="#contact" class="btn btn-primary">Discuss a Project</a></div>
+</section>
+
+<!-- ARTISTS -->
+<section id="artists">
+  <div class="sec-meta">
+    <span><span class="sec-num">03</span> — Artist Roster</span>
+    <span>Partners in Performance</span>
+    <span>Notable Collaborations</span>
+  </div>
+  <div class="artists-intro reveal">
+    <div class="label">Artists We've Powered</div>
+    <h2 class="big-heading" style="margin-bottom:16px;">Partners <em>in</em><br><span class="dim">Performance.</span></h2>
+    <p class="body-text">From Bollywood icons to acclaimed regional artists — our stage has hosted India's finest voices.</p>
+  </div>
+  <div class="artists-grid reveal">
+    <div class="artist-card">
+      <div class="artist-initial">S</div>
+      <div class="artist-name">Shankar Mahadevan</div>
+      <div class="artist-genre">Bollywood · Composer · Vocalist</div>
+      <div class="artist-note">Multiple National Award winner and founding member of Shankar-Ehsaan-Loy.</div>
+    </div>
+    <div class="artist-card">
+      <div class="artist-initial">S</div>
+      <div class="artist-name">Shreya Ghoshal</div>
+      <div class="artist-genre">Playback Singer · Classical</div>
+      <div class="artist-note">India's most celebrated playback singer with 7 National Award wins.</div>
+    </div>
+    <div class="artist-card">
+      <div class="artist-initial">J</div>
+      <div class="artist-name">Javeed Ali</div>
+      <div class="artist-genre">Carnatic Fusion · Vocalist</div>
+      <div class="artist-note">Known for his versatile voice bridging classical and contemporary.</div>
+    </div>
+    <div class="artist-card">
+      <div class="artist-initial">V</div>
+      <div class="artist-name">Vijayprakash</div>
+      <div class="artist-genre">Kannada · Playback Singer</div>
+      <div class="artist-note">"Resonators has been my go-to team for years — they've become like family."</div>
+    </div>
+    <div class="artist-card">
+      <div class="artist-initial">R</div>
+      <div class="artist-name">Raghu Dixit</div>
+      <div class="artist-genre">World Music · Indie Rock</div>
+      <div class="artist-note">Mysuru's own global ambassador of Kannada folk and world music.</div>
+    </div>
+    <div class="artist-card">
+      <div class="artist-initial">C</div>
+      <div class="artist-name">Chandan Shetty</div>
+      <div class="artist-genre">Kannada Pop · Composer</div>
+      <div class="artist-note">One of Kannada music's most prolific and beloved contemporary voices.</div>
+    </div>
+    <div class="artist-card">
+      <div class="artist-initial">A</div>
+      <div class="artist-name">Aishwarya Rangarajan</div>
+      <div class="artist-genre">Classical Fusion · Vocalist</div>
+      <div class="artist-note">Acclaimed Carnatic singer known for soulful fusion performances.</div>
+    </div>
+    <div class="artist-card">
+      <div class="artist-initial">V</div>
+      <div class="artist-name">Vortex</div>
+      <div class="artist-genre">Electronic · Live DJ Set</div>
+      <div class="artist-note">High-energy electronic performances for festival and club environments.</div>
+    </div>
+    <div class="artist-card">
+      <div class="artist-initial">M</div>
+      <div class="artist-name">Mysore Express</div>
+      <div class="artist-genre">Rock · Folk Fusion</div>
+      <div class="artist-note">Beloved Mysuru band celebrated for their unique fusion of rock and folk.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPMENT -->
+<section id="equipment">
+  <div class="sec-meta">
+    <span><span class="sec-num">04</span> — Technical Arsenal</span>
+    <span>Equipment</span>
+    <span>Professional Grade</span>
+  </div>
+  <div class="equip-intro reveal">
+    <div class="label">Equipment We Deploy</div>
+    <h2 class="big-heading" style="margin-bottom:16px;">World-Class <em>Gear.</em><br><span class="dim">Flawless Results.</span></h2>
+    <p class="body-text" style="margin-bottom:0;">We invest in the finest professional audio equipment available — so your event never compromises on quality.</p>
+  </div>
+  <div class="equip-grid reveal">
+    <div class="equip-card">
+      <div class="equip-dot"></div>
+      <div class="equip-brand">d&b audiotechnik</div>
+      <div class="equip-cat">Line Array · PA Systems</div>
+      <div class="equip-desc">German-engineered line arrays with unrivalled SPL and pattern control.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-dot"></div>
+      <div class="equip-brand">L-Acoustics</div>
+      <div class="equip-cat">K Series · Touring Systems</div>
+      <div class="equip-desc">Industry-standard touring systems trusted by the world's top productions.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-dot"></div>
+      <div class="equip-brand">Meyer Sound</div>
+      <div class="equip-cat">Self-Powered · LEO Family</div>
+      <div class="equip-desc">Precision self-powered systems for transparent, musical reinforcement.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-dot"></div>
+      <div class="equip-brand">Yamaha</div>
+      <div class="equip-cat">Digital Consoles · CL / QL</div>
+      <div class="equip-desc">Industry-leading digital mixing consoles for live and studio applications.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-dot"></div>
+      <div class="equip-brand">Allen & Heath</div>
+      <div class="equip-cat">SQ / dLive Series</div>
+      <div class="equip-desc">Boutique-quality mixing with intuitive workflow for any scale event.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-dot"></div>
+      <div class="equip-brand">Avid / Pro Tools</div>
+      <div class="equip-cat">VENUE · Studio Systems</div>
+      <div class="equip-desc">The world's leading live and studio audio production platform.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-dot"></div>
+      <div class="equip-brand">JBL Professional</div>
+      <div class="equip-cat">VerTec · SRX Series</div>
+      <div class="equip-desc">Reliable, high-output systems for large venue and outdoor applications.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-dot"></div>
+      <div class="equip-brand">Harman</div>
+      <div class="equip-cat">Crown · BSS · AKG</div>
+      <div class="equip-desc">Complete signal chain solutions across amplification and signal processing.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-dot"></div>
+      <div class="equip-brand">DPA Microphones</div>
+      <div class="equip-cat">Reference · d:facto</div>
+      <div class="equip-desc">Danish precision microphones preferred by world-class recording engineers.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-dot"></div>
+      <div class="equip-brand">Dolby / RME</div>
+      <div class="equip-cat">Atmos · Interfaces</div>
+      <div class="equip-desc">Spatial audio and ultra-precise digital audio interfaces for studio excellence.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="sec-meta">
+    <span><span class="sec-num">05</span> — Portfolio</span>
+    <span>Gallery</span>
+    <span>Crafted Experiences</span>
+  </div>
+  <div class="gallery-intro reveal">
+    <div class="label">Experiences We've Created</div>
+    <h2 class="big-heading" style="margin-bottom:16px;">Crafted <em>Experiences.</em><br><span class="dim">Lasting Impressions.</span></h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gal-cell tall" style="background:linear-gradient(135deg,#0f0c0a 0%,#1a1208 100%);">
+      <div class="gal-bg">🎵</div>
+      <div class="gal-info">
+        <div class="gal-label">Music Concerts</div>
+        <div class="gal-title">Ram Sona Live — Coke Studio</div>
+      </div>
+    </div>
+    <div class="gal-cell" style="background:linear-gradient(135deg,#0a0f0a 0%,#0d1a0d 100%);">
+      <div class="gal-bg">🏛️</div>
+      <div class="gal-info">
+        <div class="gal-label">Government Events</div>
+        <div class="gal-title">Mysuru Palace Illumination</div>
+      </div>
+    </div>
+    <div class="gal-cell" style="background:linear-gradient(135deg,#0a0a14 0%,#10101e 100%);">
+      <div class="gal-bg">🎤</div>
+      <div class="gal-info">
+        <div class="gal-label">Bollywood Shows</div>
+        <div class="gal-title">Live Performer Series</div>
+      </div>
+    </div>
+    <div class="gal-cell" style="background:linear-gradient(135deg,#14080a 0%,#1e0c0e 100%);">
+      <div class="gal-bg">🏟️</div>
+      <div class="gal-info">
+        <div class="gal-label">Public Events</div>
+        <div class="gal-title">Mass Cultural Gatherings</div>
+      </div>
+    </div>
+    <div class="gal-cell" style="background:linear-gradient(135deg,#0f0f08 0%,#181808 100%);">
+      <div class="gal-bg">💡</div>
+      <div class="gal-info">
+        <div class="gal-label">Corporate Summits</div>
+        <div class="gal-title">Infosys · L&T Productions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="sec-meta">
+    <span><span class="sec-num">06</span> — Reviews</span>
+    <span>Testimonials</span>
+    <span>Real Feedback</span>
+  </div>
+  <div style="padding:48px 48px 0;" class="reveal">
+    <div class="label">What Artists Say</div>
+    <h2 class="big-heading" style="margin-bottom:0;">Voice of <em>Trust.</em></h2>
+  </div>
+  <div class="test-grid reveal" style="margin-top:32px;">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"Performing with Resonators was an absolute delight! The production was on point, the energy was lit, and everything felt effortless on stage. Their team knows exactly how to elevate an artist's performance."</p>
+      <div class="test-rule"></div>
+      <div class="test-author">Ananya Bhat</div>
+      <div class="test-org">Vocalist · Live Performer</div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"Resonators is my go-to for sound and production. Their quality, consistency, and professionalism always make my work shine. I wouldn't trust anyone else."</p>
+      <div class="test-rule"></div>
+      <div class="test-author">Manjunath Satyasheel</div>
+      <div class="test-org">Musician · Composer</div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"Resonators has been my go-to team for years. Their precision, reliability, and understanding of an artist's needs are exceptional. More than a service provider, they've become like family to me."</p>
+      <div class="test-rule"></div>
+      <div class="test-author">Vijayprakash</div>
+      <div class="test-org">Playback Singer · Kannada Film</div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section>
+  <div class="sec-meta">
+    <span><span class="sec-num">07</span> — Notable Clients</span>
+    <span>Client History</span>
+    <span>Who We've Served</span>
+  </div>
+  <div class="clients-wrap reveal">
+    <div class="clients-label">Institutions & Brands We've Served</div>
+    <div class="clients-list">
+      <div class="client-chip">Government of Karnataka</div>
+      <div class="client-chip">Infosys Mysore</div>
+      <div class="client-chip">Larsen & Toubro</div>
+      <div class="client-chip">ISKCON</div>
+      <div class="client-chip">Manipal Institutions</div>
+      <div class="client-chip">Luxury Resorts</div>
+      <div class="client-chip">Coke Studio</div>
+      <div class="client-chip">Major Corporate Brands</div>
+      <div class="client-chip">Leading Colleges</div>
+      <div class="client-chip">Cultural Festivals</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDERS -->
+<section>
+  <div class="sec-meta">
+    <span><span class="sec-num">08</span> — Leadership</span>
+    <span>The Founders</span>
+    <span>Built on Passion</span>
+  </div>
+  <div class="founders-grid reveal">
+    <div class="founders-left">
+      <div class="label">From the Founders</div>
+      <h2 class="big-heading">Built on<br><em>Passion.</em><br><span class="dim">Driven by</span><br>Purpose.</h2>
+      <p class="body-text" style="margin-top:20px;">Founded in 2000, Resonators was born from the conviction that exceptional sound and light have the power to transform any space into something transcendent. Our founders bring together certified engineering expertise and academic rigor in service of one goal: excellence you can hear, see, and trust.</p>
+    </div>
+    <div class="founders-right">
+      <div class="label">Leadership</div>
+      <div class="founder-card">
+        <div class="founder-name">A.P. Srinivas</div>
+        <div class="founder-title">Co-Founder · Chief Sound Engineer</div>
+        <div class="founder-bio">A professional artist and certified sound engineer trained in Thailand, Srinivas brings world-class technical precision to every production. His 25+ years of hands-on expertise form the sonic backbone of Resonators.</div>
+      </div>
+      <div class="founder-card">
+        <div class="founder-name">Dr. S.V. Sahana</div>
+        <div class="founder-title">Co-Founder · Director of Technology</div>
+        <div class="founder-bio">A doctorate holder in sound and technology, Dr. Sahana infuses academic rigor into creative execution. Her deep sensitivity to sound and aesthetics ensures every Resonators project meets the highest standards of quality and artistry.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section>
+  <div class="sec-meta">
+    <span><span class="sec-num">09</span> — Technology Partners</span>
+    <span>Partners in Excellence</span>
+    <span>Global Brands</span>
+  </div>
+  <div class="partners-intro reveal">
+    <div class="label">Technology Partners</div>
+    <h2 class="big-heading" style="margin-bottom:24px;">Partners in <em>Excellence.</em></h2>
+  </div>
+  <div class="partners-track-wrap reveal">
+    <div class="partners-track">
+      <span class="partner-item">Avid</span>
+      <span class="partner-item">d&b audiotechnik</span>
+      <span class="partner-item">RME</span>
+      <span class="partner-item">DPA Microphones</span>
+      <span class="partner-item">Dolby</span>
+      <span class="partner-item">Audinate</span>
+      <span class="partner-item">Harman</span>
+      <span class="partner-item">Waves Audio</span>
+      <span class="partner-item">McDSP</span>
+      <span class="partner-item">Neyrinck</span>
+      <span class="partner-item">Amphion</span>
+      <span class="partner-item">Barefoot Sound</span>
+      <span class="partner-item">Magma</span>
+      <span class="partner-item">OSS</span>
+      <span class="partner-item">L-Acoustics</span>
+      <span class="partner-item">Meyer Sound</span>
+      <span class="partner-item">Avid</span>
+      <span class="partner-item">d&b audiotechnik</span>
+      <span class="partner-item">RME</span>
+      <span class="partner-item">DPA Microphones</span>
+      <span class="partner-item">Dolby</span>
+      <span class="partner-item">Audinate</span>
+      <span class="partner-item">Harman</span>
+      <span class="partner-item">Waves Audio</span>
+      <span class="partner-item">McDSP</span>
+      <span class="partner-item">Neyrinck</span>
+      <span class="partner-item">Amphion</span>
+      <span class="partner-item">Barefoot Sound</span>
+      <span class="partner-item">Magma</span>
+      <span class="partner-item">OSS</span>
+      <span class="partner-item">L-Acoustics</span>
+      <span class="partner-item">Meyer Sound</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="sec-meta">
+    <span><span class="sec-num">10</span> — Help Center</span>
+    <span>FAQ</span>
+    <span>Clarifications</span>
+  </div>
+  <div style="padding:80px 48px 48px;display:flex;justify-content:space-between;align-items:flex-start;gap:60px;" class="reveal">
+    <div style="max-width:280px;flex-shrink:0;">
+      <div class="label">FAQ</div>
+      <h2 class="big-heading">Common<br><em>Questions.</em></h2>
+    </div>
+    <div style="flex:1;"></div>
+  </div>
+  <div class="faq-wrap reveal">
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">What types of events do you handle? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">We handle everything from grand concerts, Bollywood shows, and cultural festivals to luxury weddings, corporate summits, college fests, and permanent AV installations. If it involves sound, light, or stage — we've done it.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">Do you operate outside Bangalore? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Yes. While Bangalore is our home base, we deliver world-class technical solutions across Karnataka and beyond — including Bangalore, Mangalore, Udupi, Hubli, and across South India.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">What equipment brands do you use? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">We use only professional-grade equipment from the world's leading brands — d&b audiotechnik, L-Acoustics, Meyer Sound, Avid, Yamaha, Allen & Heath, DPA, Harman, and more. We believe the right gear is non-negotiable.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">Do you offer studio recording services? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Yes — our recording studio offers premium digital recording, mixing, mastering, and voice-over services. We work with artists, composers, and production houses to deliver studio-grade excellence.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">Can you install AV systems in our venue? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Absolutely. We design and install customized AV systems for auditoriums, hospitality venues, houses of worship, commercial spaces, and luxury residences — including bespoke home theatre solutions with full acoustic treatment.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">How far in advance should we book? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">For large-scale productions, 2–3 months is ideal. For smaller events, 4–6 weeks typically works well. Contact us as early as possible — our calendar fills fast during peak season.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-meta">
+    <span><span class="sec-num">11</span> — Get in Touch</span>
+    <span>Contact</span>
+    <span>Bangalore, Karnataka</span>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="contact-left">
+      <div class="label">Contact</div>
+      <h2 class="big-heading">From Concept<br>to <em>Stage.</em><br><span class="dim">Just a</span><br>Call Away.</h2>
+      <p class="body-text" style="margin-top:24px;">Have an event or installation in mind? Reach out and we'll come back with a tailored production proposal built exactly around your vision.</p>
+      <div class="contact-info">
+        <a href="tel:+918073948992" class="cinfo-row">
+          <span class="ci-label">Phone</span>
+          <span class="ci-val">+91 80-7394 8992</span>
+        </a>
+        <a href="mailto:hello@prathikproductions.com" class="cinfo-row"></a>
+          <span class="ci-label">Email</span>
+          <span class="ci-val">contact@resonatorspro.com</span>
+        </a>
+        <a href="https://resonatorspro.com" class="cinfo-row">
+          <span class="ci-label">Website</span>
+          <span class="ci-val">www.prathikproductions.com</span>
+        </a>
+        <div class="cinfo-row" style="cursor:default;">
+          <span class="ci-label">Address</span>
+          <span class="ci-val" style="text-align:right;max-width:240px;font-size:0.78rem;line-height:1.5;">No.3, 3rd Stage, Vishweswaranagar Industrial Suburb, Mysore - 570008</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="label">Send an Enquiry</div>
+      <div class="contact-form">
+        <div class="form-row"><input type="text" placeholder="Your Name *"></div>
+        <div class="form-row"><input type="text" placeholder="Organization / Company"></div>
+        <div class="form-row">
+          <select>
+            <option value="" disabled selected>Service Required *</option>
+            <option>Professional Audio Production</option>
+            <option>Lighting & Stage Design</option>
+            <option>Event Production & Management</option>
+            <option>Recording Studio</option>
+            <option>AV Installation</option>
+            <option>Multiple Services</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row"><input type="text" placeholder="Event / Project Date"></div>
+        <div class="form-row"><input type="tel" placeholder="Contact Number *"></div>
+        <div class="form-row"><textarea placeholder="Describe your project — venue, scale, technical requirements, vision..."></textarea></div>
+        <div class="form-submit"><button class="btn btn-primary" style="width:100%;text-align:center;">Send Enquiry →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top reveal">
+    <div class="footer-big">Prathik<br><em>Productions.</em></div>
+    <div class="footer-cols">
+      <div>
+        <div class="footer-col-label">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Audio Production</a></li>
+          <li><a href="#services">Stage Lighting</a></li>
+          <li><a href="#services">Event Management</a></li>
+          <li><a href="#services">Recording Studio</a></li>
+          <li><a href="#services">AV Installations</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-label">Company</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#artists">Artists</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-label">Reach Us</div>
+        <ul class="footer-links">
+          <li><a href="https://instagram.com">Instagram</a></li>
+          <li><a href="https://facebook.com">Facebook</a></li>
+          <li><a href="tel:+918073948992">+91 80-7394 8992</a></li>
+          <li><a href="mailto:contact@resonatorspro.com">Email Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>©2025 <b>Prathik Productions®</b> · Bangalore, Karnataka</span>
+    <span>Engineering Sound. Illuminating Moments. Creating Legacy.</span>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function animR(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(animR);})();
+
+// Reveal
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});
+},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// FAQ
+function faq(btn){
+  const item=btn.parentElement;
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+</script>
+</body>
+</html>
