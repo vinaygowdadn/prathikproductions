@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Prathik Productions® — Live Experiences & Event Production · Bangalore</title>
-<meta name="description" content="Prathik Productions® — premium concerts, artist management, stage production and live experiences across Bangalore and South India." />
+<title>Prathik Productions® — Wedding, Live & Event Production · Bangalore</title>
+<meta name="description" content="Prathik Productions® — premium weddings, concerts, corporate events, artist management, stage production and live experiences across Bangalore and South India." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -26,6 +26,20 @@
   ::selection{background:var(--gold);color:var(--bg)}
   details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
   details[open] .plus{transform:rotate(45deg)}
+  .service-icon{width:2rem;height:2rem;color:var(--gold)}
+  .service-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .quote-form{position:relative;background:linear-gradient(145deg,rgba(24,21,15,0.82),rgba(10,10,10,0.92));overflow:hidden}
+  .quote-form:before{content:"";position:absolute;inset:1rem;border:1px solid rgba(200,155,60,0.14);pointer-events:none}
+  .quote-form:after{content:"";position:absolute;right:-12rem;top:-12rem;width:24rem;height:24rem;background:radial-gradient(circle,rgba(200,155,60,0.16),transparent 62%);pointer-events:none}
+  .quote-field{position:relative}
+  .quote-field input,.quote-field select,.quote-field textarea{background:rgba(255,255,255,0.025);border:1px solid rgba(240,236,228,0.08);width:100%;outline:none;transition:border-color .25s ease,background .25s ease,box-shadow .25s ease}
+  .quote-field input,.quote-field select{height:3.7rem;padding:1rem 1rem 0}
+  .quote-field textarea{padding:1.7rem 1rem 1rem;resize:none}
+  .quote-field span{position:absolute;left:1rem;top:.75rem;z-index:1;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+  .quote-field input:focus,.quote-field select:focus,.quote-field textarea:focus{border-color:rgba(200,155,60,0.65);background:rgba(200,155,60,0.045);box-shadow:0 0 0 1px rgba(200,155,60,0.12)}
+  .quote-field select{appearance:none;color:var(--fg)}
+  .quote-field select option{background:#111;color:var(--fg)}
+  .quote-chip{border:1px solid rgba(200,155,60,0.24);background:rgba(200,155,60,0.07)}
 </style>
 </head>
 <body class="bg-background text-foreground">
@@ -55,7 +69,7 @@
   <div class="relative z-10 mx-auto max-w-7xl px-6 pb-24 pt-40 w-full">
     <p class="text-xs uppercase tracking-[0.4em] text-gold mb-8 reveal">— Live Experiences · Bangalore, India</p>
     <h1 class="font-serif leading-[0.95] tracking-tight max-w-5xl reveal" style="font-size:clamp(2.75rem,9vw,9rem)">Engineering<br><span class="italic text-gold">Experiences.</span><br>Creating Legacy.</h1>
-    <p class="mt-8 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed reveal">Concerts, artist management, stage production, sound engineering, and unforgettable live experiences across Bangalore and South India.</p>
+    <p class="mt-8 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed reveal">Complete wedding production, concerts, corporate events, artist management, stage production, sound engineering, and unforgettable live experiences across Bangalore and South India.</p>
     <div class="mt-10 flex flex-wrap gap-4 reveal">
       <a href="#contact" class="inline-flex items-center gap-3 bg-gold text-background px-7 py-4 text-xs uppercase tracking-[0.25em] font-medium hover:shadow-[0_0_40px_rgba(200,155,60,0.5)] transition-all">Book an Event <span>→</span></a>
       <a href="#services" class="inline-flex items-center gap-3 border hairline px-7 py-4 text-xs uppercase tracking-[0.25em] hover:border-gold hover:text-gold transition-all">Explore Services</a>
@@ -85,7 +99,7 @@
       <div class="text-[0.65rem] uppercase tracking-[0.4em] text-gold mb-6">— About the studio</div>
       <h2 class="font-serif text-4xl md:text-6xl leading-[1.05] tracking-tight reveal">Where <span class="italic text-gold">precision</span><br>meets emotion.</h2>
       <div class="my-10 h-px w-24 bg-gold/50"></div>
-      <p class="text-lg text-muted-foreground leading-relaxed max-w-xl reveal">Prathik Productions® creates immersive concerts, college fests, artist experiences, farewell events, and large-scale productions with technical precision and creative excellence.</p>
+      <p class="text-lg text-muted-foreground leading-relaxed max-w-xl reveal">Prathik Productions® creates complete wedding experiences, concerts, corporate events, private celebrations, college fests, artist experiences, farewell events, and large-scale productions with technical precision and creative excellence.</p>
       <p class="mt-6 text-base text-muted-foreground/80 leading-relaxed max-w-xl reveal">From the first lighting cue to the final ovation, every moment is engineered — every detail is intentional. We don't just stage shows. We compose nights people remember.</p>
       <div class="mt-12 grid grid-cols-2 gap-8 max-w-md">
         <div class="border-l hairline pl-4 reveal"><div class="font-serif text-xl">Creative</div><div class="text-xs uppercase tracking-[0.2em] text-muted-foreground mt-1">Direction</div></div>
@@ -170,14 +184,25 @@
 <section id="contact" class="relative py-32 md:py-44 border-t hairline overflow-hidden">
   <div class="relative mx-auto max-w-7xl px-6 grid md:grid-cols-12 gap-16">
     <div class="md:col-span-5">
-      <div class="text-[0.65rem] uppercase tracking-[0.4em] text-gold mb-6">— Start a conversation</div>
-      <h2 class="font-serif text-5xl md:text-7xl leading-[0.95] tracking-tight reveal">Let's create<br><span class="italic text-gold">something</span><br>unforgettable.</h2>
+      <div class="text-[0.65rem] uppercase tracking-[0.4em] text-gold mb-6">— Start your event</div>
+      <h2 class="font-serif text-5xl md:text-7xl leading-[0.95] tracking-tight reveal">Tell us the<br><span class="italic text-gold">moment.</span><br>We'll build it.</h2>
+      <p class="mt-8 max-w-md text-muted-foreground leading-relaxed reveal">Share the event, scale, date, and dream. We will shape it into a clear production plan and quote.</p>
       <div class="mt-14 space-y-5" id="contacts"></div>
     </div>
-    <form class="md:col-span-7 glass p-8 md:p-12 space-y-8 reveal" onsubmit="event.preventDefault();alert('Thanks — we will be in touch.')">
-      <div class="grid sm:grid-cols-2 gap-x-6 gap-y-8" id="form-fields"></div>
-      <label class="block"><span class="text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground">Message</span><textarea rows="4" placeholder="Tell us about your event…" class="mt-2 w-full bg-transparent border-b hairline focus:border-gold outline-none py-3 resize-none transition-colors"></textarea></label>
-      <button type="submit" class="inline-flex items-center gap-3 bg-gold text-background px-8 py-4 text-xs uppercase tracking-[0.3em] font-medium hover:shadow-[0_0_50px_rgba(200,155,60,0.6)] transition-all">Send Brief <span>→</span></button>
+    <form class="md:col-span-7 quote-form glass p-8 md:p-12 space-y-8 reveal" onsubmit="event.preventDefault();alert('Thanks — your quote request is ready. We will be in touch.')">
+      <div class="relative z-10 flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+        <div>
+          <div class="text-[0.65rem] uppercase tracking-[0.35em] text-gold">Production quote</div>
+          <h3 class="mt-3 font-serif text-3xl md:text-4xl leading-tight">Build your brief</h3>
+        </div>
+        <div class="quote-chip px-4 py-3 text-[0.65rem] uppercase tracking-[0.25em] text-gold">24 hr callback</div>
+      </div>
+      <div class="relative z-10 grid sm:grid-cols-2 gap-4" id="form-fields"></div>
+      <label class="quote-field relative z-10 block sm:col-span-2"><span>Event vision</span><textarea rows="5" placeholder="Wedding timeline, artist needs, venue, guest count, special entries, decor mood, after-party..." class="text-base text-foreground placeholder:text-muted-foreground/70"></textarea></label>
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center gap-4">
+        <button type="submit" class="inline-flex items-center justify-center gap-3 bg-gold text-background px-8 py-4 text-xs uppercase tracking-[0.3em] font-medium hover:shadow-[0_0_50px_rgba(200,155,60,0.6)] transition-all">Get Quote <span>→</span></button>
+        <a href="https://wa.me/918217296247" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 border border-gold/40 px-8 py-4 text-xs uppercase tracking-[0.25em] text-gold hover:bg-gold hover:text-background transition-all">WhatsApp Now <span>→</span></a>
+      </div>
     </form>
   </div>
 </section>
@@ -203,15 +228,15 @@
       <div class="md:col-span-3">
         <div class="text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground mb-5">Connect</div>
         <ul class="space-y-3 text-sm">
-          <li><a class="hover:text-gold transition-colors">Instagram</a></li>
+          <li><a href="https://www.instagram.com/prathik.productions?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" class="hover:text-gold transition-colors">Instagram</a></li>
           <li><a class="hover:text-gold transition-colors">WhatsApp</a></li>
-          <li><a class="hover:text-gold transition-colors">Email</a></li>
+          <li><a href="mailto:work.prathikproductions@gmail.com" class="hover:text-gold transition-colors">Email</a></li>
           <li><a class="hover:text-gold transition-colors">YouTube</a></li>
         </ul>
       </div>
     </div>
     <div class="border-t hairline pt-12 pb-4 overflow-hidden">
-      <h3 class="font-serif leading-[0.85] tracking-tighter select-none" style="font-size:clamp(3.5rem,16vw,16rem)">Prathik <span class="italic text-gold">Productions</span><sup class="text-[0.3em] ml-2 text-muted-foreground">®</sup></h3>
+      <h3 class="font-serif leading-[0.9] tracking-tight select-none" style="font-size:clamp(2.75rem,10vw,10rem)">Prathik <span class="italic text-gold">Productions</span><sup class="text-[0.3em] ml-2 text-muted-foreground">®</sup></h3>
     </div>
     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pt-10 text-xs text-muted-foreground">
       <div>© 2026 Prathik Productions®. All rights reserved.</div>
@@ -221,61 +246,88 @@
 </footer>
 
 <script>
+const serviceIcons = {
+  music: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 7v17"/><path d="M13 7l12 6"/><circle cx="10" cy="24" r="4"/></svg>',
+  cap: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12l12-6 12 6-12 6-12-6z"/><path d="M9 15v6c2 2.5 11 2.5 14 0v-6"/><path d="M28 12v8"/></svg>',
+  mic: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="20" cy="9" r="6"/><path d="M16 14l-8 9"/><path d="M8 23l-1 5 5-1 8-9"/><path d="M10 25l4 4"/></svg>',
+  disc: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle cx="12" cy="13" r="1.5"/><circle cx="20" cy="13" r="1.5"/><path d="M12 20c2.5 2 5.5 2 8 0"/></svg>',
+  speaker: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="5" width="16" height="22" rx="2"/><circle cx="16" cy="20" r="4"/><circle cx="16" cy="10" r="1.5"/></svg>',
+  megaphone: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17h5l14-6v14l-14-6H5z"/><path d="M10 19l3 8"/><path d="M24 11c3 1.5 3 12 0 14"/></svg>',
+  bulb: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 14a6 6 0 1 1 12 0c0 3-2 4-3.5 6h-5C12 18 10 17 10 14z"/><path d="M13 24h6"/><path d="M14 28h4"/></svg>',
+  cable: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5v9a4 4 0 0 0 8 0V5"/><path d="M6 5h4"/><path d="M14 5h4"/><path d="M24 27v-8a4 4 0 0 0-8 0v8"/><path d="M21 27h6"/><path d="M21 23h6"/></svg>'
+};
 const services = [
-  ['🎵','Concert Production','End-to-end concert delivery — from artist to audience.'],
-  ['🎓','College Fest Management','Cultural festivals scaled with collegiate energy.'],
-  ['🎤','Artist Booking & Management','Curated lineups and seamless artist relations.'],
-  ['💿','DJ Nights','Immersive club and arena-grade DJ experiences.'],
-  ['🔊','Stage & Sound Production','World-class staging, line arrays, monitor mixes.'],
-  ['📣','Event Branding & Promotions','Brand presence engineered for cultural impact.'],
-  ['💡','Lighting & Truss Solutions','Cinematic lighting design and rigging at scale.'],
-  ['🔌','Live Technical Production','Show-running, FOH, broadcast & technical direction.'],
+  [serviceIcons.music,'Complete Wedding Production','End-to-end wedding planning and execution from the first ceremony to the final send-off, including decor, artist booking, hospitality, stage, sound, lighting, special entries, and guest experiences.'],
+  [serviceIcons.cap,'Concerts, Fests & Corporate Events','Complete production for public shows, college fests, corporate gatherings, launches, and cultural festivals.'],
+  [serviceIcons.mic,'Artist Booking & Management','Curated lineups and seamless artist relations.'],
+  [serviceIcons.disc,'DJ Nights','Immersive club and arena-grade DJ experiences.'],
+  [serviceIcons.speaker,'Stage & Sound Production','World-class staging, line arrays, monitor mixes.'],
+  [serviceIcons.megaphone,'Event Branding & Promotions','Brand presence engineered for cultural impact.'],
+  [serviceIcons.bulb,'Lighting & Truss Solutions','Cinematic lighting design and rigging at scale.'],
+  [serviceIcons.cable,'Live Technical Production','Show-running, FOH, broadcast & technical direction.'],
 ];
-document.getElementById('services-grid').innerHTML = services.map(([i,t,d])=>`<div class="relative p-8 md:p-10 border-r border-b hairline h-full hover:bg-card/50 transition-colors reveal"><div class="text-3xl">${i}</div><h3 class="mt-10 font-serif text-2xl">${t}</h3><p class="mt-3 text-sm text-muted-foreground leading-relaxed">${d}</p></div>`).join('');
+document.getElementById('services-grid').innerHTML = services.map(([i,t,d])=>`<div class="relative p-8 md:p-10 border-r border-b hairline h-full hover:bg-card/50 transition-colors reveal"><div class="service-icon">${i}</div><h3 class="mt-10 font-serif text-2xl">${t}</h3><p class="mt-3 text-sm text-muted-foreground leading-relaxed">${d}</p></div>`).join('');
 
 const events = [
   ['photo-1493225457124-a3eb161ffa5f','BangaloreFest Live','2024','Open-air Concert','col-span-12 md:col-span-7 md:row-span-2','md:h-[760px] h-[420px]'],
-  ['photo-1501281668745-f7f57925c3b4','Christ University Farewell','2024','Cultural Night','col-span-12 md:col-span-5','h-[360px]'],
-  ['photo-1571266028243-d220bc5b4c5c','DJ Night — RV College','2023','Club Night','col-span-12 md:col-span-5','h-[380px]'],
-  ['photo-1540039155733-5bb30b53aa14','Jain University Cultural Fest','2024','Stage Production','col-span-12 md:col-span-6','h-[420px]'],
-  ['photo-1429962714451-bb934ecdc4ec','Manipal Music Carnival','2023','Festival','col-span-12 md:col-span-6','h-[420px]'],
+  ['photo-1519741497674-611481863552','Luxury Wedding Reception','2024','Wedding Production','col-span-12 md:col-span-5','h-[360px]'],
+  ['photo-1505236858219-8359eb29e329','Corporate Annual Night','2024','Corporate Event','col-span-12 md:col-span-5','h-[380px]'],
+  ['photo-1540039155733-5bb30b53aa14','Cultural Festival Stage','2024','Stage Production','col-span-12 md:col-span-6','h-[420px]'],
+  ['photo-1501281668745-f7f57925c3b4','Private DJ Celebration','2023','DJ Night','col-span-12 md:col-span-6','h-[420px]'],
 ];
 document.getElementById('work-grid').innerHTML = events.map(([k,t,y,tag,span,h])=>`<a class="group relative block overflow-hidden bg-card ${span} ${h} reveal"><img src="https://images.unsplash.com/${k}?w=1200&q=80" alt="${t}" class="w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"/><div class="absolute inset-0" style="background:linear-gradient(to top,#090909,rgba(9,9,9,0.3),transparent)"></div><div class="absolute inset-x-0 bottom-0 p-6 md:p-8"><div class="text-[0.65rem] uppercase tracking-[0.3em] text-gold">${tag} · ${y}</div><h3 class="mt-2 font-serif text-2xl md:text-4xl leading-tight max-w-md">${t}</h3></div></a>`).join('');
 
 const artists = [
-  ['Raghu Dixit','Folk Rock Icon','photo-1511671782779-c97d3d27a1d4'],
-  ['Chandan Shetty','Kannada Hip-Hop','photo-1493225457124-a3eb161ffa5f'],
-  ['Aishwarya Rangarajan','Vocalist','photo-1516280440614-37939bbacd81'],
-  ['Vortex','Rock Band','photo-1501386761578-eac5c94b800a'],
-  ['Mysore Express','Indie Collective','photo-1429962714451-bb934ecdc4ec'],
-  ['H2O','Live Band','photo-1470225620780-dba8ba36b745'],
+  ['Raghu Dixit','Folk Rock Icon','photos/RAGHU DIXIT.jpeg'],
+  ['Chandan Shetty','Kannada Hip-Hop','photos/CHANDAN SHETTY.jpeg'],
+  ['Aishwarya Rangarajan','Vocalist','photos/Aishwarya Rangarajan.jpeg'],
+  ['Vortex','Rock Band','photos/VORTEX.jpeg'],
+  ['Mysore Express','Indie Collective','photos/MYSORE EXPRESS.jpeg'],
+  ['H2O','Live Band','photos/H2O.jpeg'],
 ];
-document.getElementById('artists-row').innerHTML = artists.map(([n,r,k])=>`<div class="group relative w-[280px] md:w-[340px] h-[440px] md:h-[520px] overflow-hidden bg-background reveal"><img src="https://images.unsplash.com/${k}?w=600&q=80" alt="${n}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"/><div class="absolute inset-0" style="background:linear-gradient(to top,#090909,rgba(9,9,9,0.2),transparent)"></div><div class="absolute inset-x-0 bottom-0 p-7"><div class="text-[0.65rem] uppercase tracking-[0.3em] text-gold">${r}</div><h3 class="mt-2 font-serif text-3xl">${n}</h3><div class="mt-4 h-px w-10 bg-gold/60 group-hover:w-20 transition-all duration-700"></div></div></div>`).join('');
+document.getElementById('artists-row').innerHTML = artists.map(([n,r,k])=>`<div class="group relative w-[280px] md:w-[340px] h-[440px] md:h-[520px] overflow-hidden bg-background reveal"><img src="${k}" alt="${n}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"/><div class="absolute inset-0" style="background:linear-gradient(to top,#090909,rgba(9,9,9,0.2),transparent)"></div><div class="absolute inset-x-0 bottom-0 p-7"><div class="text-[0.65rem] uppercase tracking-[0.3em] text-gold">${r}</div><h3 class="mt-2 font-serif text-3xl">${n}</h3><div class="mt-4 h-px w-10 bg-gold/60 group-hover:w-20 transition-all duration-700"></div></div></div>`).join('');
 
 const brands = ['d&b audiotechnik','Meyer Sound','L-Acoustics','JBL','Yamaha','Allen & Heath'];
 document.getElementById('brands').innerHTML = [...brands,...brands].map(b=>`<div class="flex-shrink-0 font-serif text-3xl md:text-5xl text-muted-foreground/40 hover:text-gold transition-colors whitespace-nowrap tracking-tight">${b}</div>`).join('');
 
 const quotes = [
-  ['Professional, precise, and unforgettable. Prathik Productions elevated our event beyond expectations.','Cultural Secretary','Christ University'],
+  ['Professional, precise, and unforgettable. Prathik Productions elevated our wedding reception beyond expectations.','Wedding Client','Bangalore'],
   ['The level of technical detail and creative vision is unmatched in Bangalore. They run a flawless show.','Festival Director','BangaloreFest'],
-  ['From sound design to lighting, every cue was perfect. Our headline act asked who handled the production.','Artist Manager','Independent Tour'],
+  ['From sound design to lighting, every cue was perfect. Our corporate night felt premium from start to finish.','Event Lead','Corporate Client'],
 ];
 document.getElementById('quotes').innerHTML = quotes.map(([q,a,r])=>`<figure class="relative h-full p-8 md:p-10 border hairline glass hover:border-gold/40 transition-colors reveal"><div class="text-gold/60 font-serif text-6xl leading-none">"</div><blockquote class="mt-2 font-serif text-xl md:text-2xl leading-snug">${q}</blockquote><figcaption class="mt-10 pt-6 border-t hairline"><div class="text-sm">${a}</div><div class="text-[0.65rem] uppercase tracking-[0.3em] text-gold mt-1">${r}</div></figcaption></figure>`).join('');
 
 const faqs = [
-  ['What events do you specialize in?','Concerts, college fests, artist tours, DJ nights, farewell events, brand launches and large-scale stage productions.'],
+  ['What events do you specialize in?','Full wedding productions from start to finish, receptions, concerts, corporate events, college fests, artist tours, DJ nights, farewell events, brand launches, private celebrations and large-scale stage productions.'],
   ['Do you provide artist booking?','Yes — we manage artist relations, contracting, hospitality, and on-stage technical riders end-to-end.'],
   ['Do you work outside Bangalore?','We operate across South India and travel for select productions nationwide.'],
-  ['What is included in production?','Stage, sound, lighting, truss, FOH/monitor engineering, backline, show running, and creative direction — under one roof.'],
+  ['What is included in production?','For weddings, we can handle the complete flow from planning, decor, artist booking, hospitality, entries, rituals, reception and after-party to the final wrap. For live events, we cover stage, sound, lighting, truss, FOH/monitor engineering, backline, show running, and creative direction under one roof.'],
   ['How early should we book?','For headline events, 6–12 weeks. For larger festivals, 3–6 months ensures the strongest line-up and production quality.'],
 ];
 document.getElementById('faqs').innerHTML = faqs.map(([q,a])=>`<details class="border-b hairline group"><summary class="flex items-center justify-between py-7 cursor-pointer"><span class="font-serif text-xl md:text-2xl group-hover:text-gold transition-colors">${q}</span><span class="plus text-gold text-2xl transition-transform duration-500">+</span></summary><p class="pb-7 text-muted-foreground leading-relaxed max-w-2xl">${a}</p></details>`).join('');
 
-const contacts = [['✉','WhatsApp','+91 98xxxxxxxx'],['◎','Instagram','@prathik.productions'],['✦','Email','hello@prathikproductions.in'],['⚲','Studio','Bangalore, Karnataka — IN']];
-document.getElementById('contacts').innerHTML = contacts.map(([i,l,v])=>`<div class="flex items-center gap-5 group cursor-pointer reveal"><div class="h-11 w-11 border hairline flex items-center justify-center text-gold group-hover:border-gold transition-colors">${i}</div><div><div class="text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground">${l}</div><div class="text-base group-hover:text-gold transition-colors">${v}</div></div></div>`).join('');
+const contacts = [
+  ['✉','WhatsApp','+91 8217296247','https://wa.me/918217296247'],
+  ['◎','Instagram','@prathik.productions','https://www.instagram.com/prathik.productions?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=='],
+  ['✦','Email','work.prathikproductions@gmail.com','mailto:work.prathikproductions@gmail.com'],
+  ['⚲','Studio','Bangalore, Karnataka — IN','#contact']
+];
+document.getElementById('contacts').innerHTML = contacts.map(([i,l,v,h])=>`<a href="${h}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''} class="flex items-center gap-5 group cursor-pointer reveal"><div class="h-11 w-11 border hairline flex items-center justify-center text-gold group-hover:border-gold transition-colors">${i}</div><div><div class="text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground">${l}</div><div class="text-base group-hover:text-gold transition-colors">${v}</div></div></a>`).join('');
 
-const fields = [['name','Name','text'],['org','Organization','text'],['type','Event Type','text'],['budget','Budget (INR)','text'],['phone','Contact Number','tel']];
-document.getElementById('form-fields').innerHTML = fields.map(([n,l,t])=>`<label class="block"><span class="text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground">${l}</span><input type="${t}" name="${n}" placeholder="—" required maxlength="120" class="mt-2 w-full bg-transparent border-b hairline focus:border-gold outline-none py-3 transition-colors"/></label>`).join('');
+const fields = [
+  ['name','Your name','text','—'],
+  ['phone','Contact number','tel','—'],
+  ['type','Event type','select',['Full Wedding','Reception','Corporate Event','Concert','College Fest','Private Celebration','Other']],
+  ['date','Event date','text','DD / MM / YYYY'],
+  ['guests','Guest count','text','Approx.'],
+  ['budget','Budget range','text','INR'],
+];
+document.getElementById('form-fields').innerHTML = fields.map(([n,l,t,p])=>{
+  if(t==='select'){
+    return `<label class="quote-field block"><span>${l}</span><select name="${n}" required><option value="">Select one</option>${p.map(o=>`<option>${o}</option>`).join('')}</select></label>`;
+  }
+  return `<label class="quote-field block"><span>${l}</span><input type="${t}" name="${n}" placeholder="${p}" required maxlength="120"/></label>`;
+}).join('');
 
 const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
