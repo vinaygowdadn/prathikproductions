@@ -72,15 +72,13 @@
 <!-- HERO -->
 <section id="top" class="relative min-h-screen flex flex-col justify-end overflow-hidden">
   <div class="absolute inset-0">
-    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1920&q=80" alt="Cinematic concert stage" class="w-full h-full object-cover scale-105" />
+    <img src="photos/hero bg.jpeg" alt="DJ performance background" class="w-full h-full object-cover scale-105" />
     <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(9,9,9,0.8),rgba(9,9,9,0.4),#090909)"></div>
     <div class="absolute inset-0" style="background:linear-gradient(to right,rgba(9,9,9,0.7),transparent,rgba(9,9,9,0.4))"></div>
   </div>
-  <div class="relative z-10 mx-auto max-w-7xl px-6 pb-16 md:pb-20 pt-32 md:pt-32 w-full">
-    <p class="text-xs uppercase tracking-[0.4em] text-gold mb-8 reveal">— Live Experiences · Bangalore, India</p>
-    <h1 class="font-serif leading-[0.95] tracking-tight max-w-5xl reveal" style="font-size:clamp(2.75rem,9vw,9rem)">Engineering<br><span class="italic text-gold">Experiences.</span><br>Creating Legacy.</h1>
-    <p class="mt-8 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed reveal">Complete wedding production, concerts, corporate events, artist management, stage production, sound engineering, and unforgettable live experiences across Bangalore and South India.</p>
-    <div class="mt-10 flex flex-wrap gap-4 reveal">
+  <div class="relative z-10 mx-auto max-w-7xl px-6 mt-auto pb-3 md:pb-4 w-full">
+    <p class="max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed reveal">Complete wedding production, concerts, corporate events, artist management, stage production, sound engineering, and unforgettable live experiences across Bangalore and South India.</p>
+    <div class="mt-8 flex flex-wrap gap-4 reveal">
       <a href="#contact" class="inline-flex items-center gap-3 bg-gold text-background px-7 py-4 text-xs uppercase tracking-[0.25em] font-medium hover:shadow-[0_0_40px_rgba(200,155,60,0.5)] transition-all">Book an Event <span>→</span></a>
       <a href="#services" class="inline-flex items-center gap-3 border hairline px-7 py-4 text-xs uppercase tracking-[0.25em] hover:border-gold hover:text-gold transition-all">Explore Services</a>
     </div>
@@ -99,7 +97,7 @@
 <section id="about" class="relative py-20 md:py-28">
   <div class="mx-auto max-w-7xl px-6 grid md:grid-cols-12 gap-10 md:gap-16 items-center">
     <div class="md:col-span-5 relative reveal">
-      <img src="https://images.unsplash.com/photo-1598653222000-6b7b7a552625?w=900&q=80" alt="Sound engineer" class="w-full h-[560px] object-cover" />
+      <img src="photos/2nd hero.png" alt="Prathik Productions live event setup" class="w-full h-[560px] object-cover" />
       <div class="absolute -bottom-6 -right-6 hidden md:block bg-background border hairline px-6 py-5">
         <div class="font-serif text-3xl text-gold">Est. 2020</div>
         <div class="text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground mt-1">Bangalore · India</div>
@@ -292,17 +290,17 @@ const services = [
 document.getElementById('services-grid').innerHTML = services.map(([i,t,d])=>`<div class="relative p-8 md:p-10 border-r border-b hairline h-full hover:bg-card/50 transition-colors reveal"><div class="service-icon">${i}</div><h3 class="mt-10 font-serif text-2xl">${t}</h3><p class="mt-3 text-sm text-muted-foreground leading-relaxed">${d}</p></div>`).join('');
 
 const workItems = [
-  {category:'events', img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1200&q=80', tag:'EVENTS', title:'Flagship Live Shows', desc:'Concert crowd flow, artist movement, staging, sponsors, permissions, and audience energy managed as one complete experience.', ghost:'EVENT', span:'col-span-12 md:col-span-7 min-h-[26rem] lg:min-h-[34rem]'},
-  {category:'events', img:'https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=900&q=80', tag:'EVENTS', title:'Corporate Nights', desc:'Premium annual days, award nights, launches, and branded gatherings with complete event direction.', ghost:'LIVE', span:'col-span-12 md:col-span-5 min-h-[26rem] lg:min-h-[34rem]'},
-  {category:'wedding', img:'photos/wedding1.PNG', tag:'WEDDING', title:'Wedding Stories', desc:'Complete wedding flow from haldi and sangeet to rituals, reception, entries, guest experience, and final send-off.', ghost:'WED', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
-  {category:'wedding', img:'photos/wedding2.PNG', tag:'WEDDING', title:'Ceremony Design', desc:'Decor mood, mandap moments, family entries, floral styling, artist cues, and hospitality planned together.', ghost:'RING', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'events', img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1200&q=80', tag:'EVENTS', title:'Flagship Live Shows', desc:'Concert crowd flow, artist movement, staging, sponsors, permissions, and audience energy managed as one complete experience.', ghost:'', span:'col-span-12 md:col-span-7 min-h-[26rem] lg:min-h-[34rem]'},
+  {category:'events', img:'https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=900&q=80', tag:'EVENTS', title:'Corporate Nights', desc:'Premium annual days, award nights, launches, and branded gatherings with complete event direction.', ghost:'', span:'col-span-12 md:col-span-5 min-h-[26rem] lg:min-h-[34rem]'},
+  {category:'wedding', img:'photos/wedding1.PNG', tag:'WEDDING', title:'Wedding Stories', desc:'Complete wedding flow from haldi and sangeet to rituals, reception, entries, guest experience, and final send-off.', ghost:'', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'wedding', img:'photos/wedding2.PNG', tag:'WEDDING', title:'Ceremony Design', desc:'Decor mood, mandap moments, family entries, floral styling, artist cues, and hospitality planned together.', ghost:'', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
   {category:'wedding', img:'photos/wedding3recption.PNG', tag:'WEDDING', title:'Reception Experience', desc:'A polished reception plan with stage, couple entry, lighting moments, music, and guest movement handled end-to-end.', ghost:'', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
-  {category:'fests', img:'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1000&q=80', tag:'FESTS', title:'Campus & Cultural Fests', desc:'Multi-day college and cultural festivals with stage design, artist coordination, crowd control, and production teams.', ghost:'FEST', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
-  {category:'fests', img:'photos/wedding4carnival.PNG', tag:'FESTS', title:'Festival Stage Nights', desc:'Youth events, cultural showcases, open-air music nights, and high-energy stage programming.', ghost:'CROWD', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
-  {category:'dj', img:'photos/CHANDAN SHETTY.jpeg', tag:'DJ', title:'DJ Nights & After-Parties', desc:'Dance-floor programming, club-grade sound, lighting hits, special effects, and late-night show running.', ghost:'DJ', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
-  {category:'dj', img:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1000&q=80', tag:'DJ', title:'Private Celebration Sets', desc:'Curated party flow for birthdays, receptions, after-parties, social nights, and premium private gatherings.', ghost:'BASS', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
-  {category:'prep', img:'photos/wedding5.PNG', tag:'PRODUCTION PREP', title:'Wedding Prep Rooms', desc:'Run sheets, decor checks, vendor alignment, entry timing, ceremony flow, and backstage coordination before guests arrive.', ghost:'PREP', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
-  {category:'prep', img:'photos/wedding2.PNG', tag:'PRODUCTION PREP', title:'Venue Walkthroughs', desc:'Venue mapping, stage placement, truss planning, power checks, guest routes, and final production readiness.', ghost:'PLAN', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'fests', img:'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1000&q=80', tag:'FESTS', title:'Campus & Cultural Fests', desc:'Multi-day college and cultural festivals with stage design, artist coordination, crowd control, and production teams.', ghost:'', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'fests', img:'photos/wedding4carnival.PNG', tag:'FESTS', title:'Festival Stage Nights', desc:'Youth events, cultural showcases, open-air music nights, and high-energy stage programming.', ghost:'', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'dj', img:'photos/CHANDAN SHETTY.jpeg', tag:'DJ', title:'DJ Nights & After-Parties', desc:'Dance-floor programming, club-grade sound, lighting hits, special effects, and late-night show running.', ghost:'', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'dj', img:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1000&q=80', tag:'DJ', title:'Private Celebration Sets', desc:'Curated party flow for birthdays, receptions, after-parties, social nights, and premium private gatherings.', ghost:'', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'prep', img:'photos/wedding5.PNG', tag:'PRODUCTION PREP', title:'Wedding Prep Rooms', desc:'Run sheets, decor checks, vendor alignment, entry timing, ceremony flow, and backstage coordination before guests arrive.', ghost:'', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'prep', img:'photos/wedding2.PNG', tag:'PRODUCTION PREP', title:'Venue Walkthroughs', desc:'Venue mapping, stage placement, truss planning, power checks, guest routes, and final production readiness.', ghost:'', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
 ];
 const renderWork = category => {
   document.getElementById('work-grid').innerHTML = workItems
