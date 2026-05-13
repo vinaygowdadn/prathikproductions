@@ -40,6 +40,16 @@
   .quote-field select{appearance:none;color:var(--fg)}
   .quote-field select option{background:#111;color:var(--fg)}
   .quote-chip{border:1px solid rgba(200,155,60,0.24);background:rgba(200,155,60,0.07)}
+  .work-wall{position:relative;border:1px solid rgba(240,236,228,0.08);background:linear-gradient(135deg,rgba(24,13,9,0.95),rgba(6,6,6,0.98));overflow:hidden}
+  .work-wall:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(240,236,228,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(240,236,228,0.035) 1px,transparent 1px);background-size:4rem 4rem;mask-image:linear-gradient(to bottom,#000,transparent 85%);pointer-events:none}
+  .work-pill{border:1px solid rgba(240,236,228,0.22);background:rgba(240,236,228,0.035)}
+  .work-pill.active{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+  .work-card{position:relative;overflow:hidden;border:1px solid rgba(200,155,60,0.28);background:rgba(255,255,255,0.035);min-height:18rem}
+  .work-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s ease,filter 1s ease}
+  .work-card:hover img{transform:scale(1.07);filter:saturate(1.15)}
+  .work-card:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,9,9,0.94),rgba(9,9,9,0.35),rgba(9,9,9,0.08))}
+  .work-card-content{position:relative;z-index:1;min-height:inherit;display:flex;flex-direction:column;justify-content:flex-end;padding:1.75rem}
+  .work-card .ghost-word{position:absolute;right:1rem;top:1rem;font-weight:800;font-size:clamp(3rem,9vw,7rem);line-height:.8;letter-spacing:.02em;color:rgba(240,236,228,0.08);text-transform:uppercase;z-index:1;pointer-events:none}
 </style>
 </head>
 <body class="bg-background text-foreground">
@@ -128,11 +138,23 @@
 <!-- WORK -->
 <section id="work" class="relative py-20 md:py-28">
   <div class="mx-auto max-w-7xl px-6">
-    <div class="mb-12 md:mb-14">
+    <div class="mb-10 md:mb-12 md:flex md:items-end md:justify-between gap-10">
+      <div>
       <div class="text-[0.65rem] uppercase tracking-[0.4em] text-gold mb-6">— Selected work</div>
-      <h2 class="font-serif text-4xl md:text-6xl leading-[1.05] tracking-tight max-w-3xl reveal">Nights people <span class="italic text-gold">still talk about.</span></h2>
+        <h2 class="font-serif text-4xl md:text-6xl leading-[1.05] tracking-tight max-w-4xl reveal">See what we <span class="italic text-gold">create.</span></h2>
+      </div>
+      <p class="mt-6 md:mt-0 max-w-md text-muted-foreground leading-relaxed reveal">A living wall of events, wedding experiences, fests, DJ nights, and production preparations shaped from first brief to final applause.</p>
     </div>
-    <div class="grid grid-cols-12 gap-5" id="work-grid"></div>
+    <div class="work-wall p-5 md:p-8 reveal">
+      <div class="relative z-10 flex flex-wrap justify-center gap-3 mb-8">
+        <button class="work-pill active px-5 py-2 text-xs uppercase tracking-[0.22em]" data-work-filter="events">Events</button>
+        <button class="work-pill px-5 py-2 text-xs uppercase tracking-[0.22em]" data-work-filter="wedding">Wedding</button>
+        <button class="work-pill px-5 py-2 text-xs uppercase tracking-[0.22em]" data-work-filter="fests">Fests</button>
+        <button class="work-pill px-5 py-2 text-xs uppercase tracking-[0.22em]" data-work-filter="dj">DJ</button>
+        <button class="work-pill px-5 py-2 text-xs uppercase tracking-[0.22em]" data-work-filter="prep">Production Prep</button>
+      </div>
+      <div class="relative z-10 grid grid-cols-12 gap-5" id="work-grid"></div>
+    </div>
   </div>
 </section>
 
@@ -189,7 +211,7 @@
       <p class="mt-8 max-w-md text-muted-foreground leading-relaxed reveal">Share the event, scale, date, and dream. We will shape it into a clear production plan and quote.</p>
       <div class="mt-10 md:mt-12 space-y-5" id="contacts"></div>
     </div>
-    <form class="md:col-span-7 quote-form glass p-8 md:p-12 space-y-8 reveal" onsubmit="event.preventDefault();alert('Thanks — your quote request is ready. We will be in touch.')">
+    <form class="md:col-span-7 quote-form glass p-8 md:p-12 space-y-8 reveal" action="https://formspree.io/f/mpqbnoeb" method="POST">
       <div class="relative z-10 flex flex-col md:flex-row md:items-end md:justify-between gap-5">
         <div>
           <div class="text-[0.65rem] uppercase tracking-[0.35em] text-gold">Production quote</div>
@@ -198,7 +220,8 @@
         <div class="quote-chip px-4 py-3 text-[0.65rem] uppercase tracking-[0.25em] text-gold">24 hr callback</div>
       </div>
       <div class="relative z-10 grid sm:grid-cols-2 gap-4" id="form-fields"></div>
-      <label class="quote-field relative z-10 block sm:col-span-2"><span>Event vision</span><textarea rows="5" placeholder="Wedding timeline, artist needs, venue, guest count, special entries, decor mood, after-party..." class="text-base text-foreground placeholder:text-muted-foreground/70"></textarea></label>
+      <label class="quote-field relative z-10 block sm:col-span-2"><span>Event vision</span><textarea name="event_vision" rows="5" placeholder="Wedding timeline, artist needs, venue, guest count, special entries, decor mood, after-party..." class="text-base text-foreground placeholder:text-muted-foreground/70"></textarea></label>
+      <input type="hidden" name="_subject" value="New quote request from Prathik Productions website">
       <div class="relative z-10 flex flex-col sm:flex-row sm:items-center gap-4">
         <button type="submit" class="inline-flex items-center justify-center gap-3 bg-gold text-background px-8 py-4 text-xs uppercase tracking-[0.3em] font-medium hover:shadow-[0_0_50px_rgba(200,155,60,0.6)] transition-all">Get Quote <span>→</span></button>
         <a href="https://wa.me/918217296247" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 border border-gold/40 px-8 py-4 text-xs uppercase tracking-[0.25em] text-gold hover:bg-gold hover:text-background transition-all">WhatsApp Now <span>→</span></a>
@@ -231,7 +254,7 @@
           <li><a href="https://www.instagram.com/prathik.productions?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" class="hover:text-gold transition-colors">Instagram</a></li>
           <li><a class="hover:text-gold transition-colors">WhatsApp</a></li>
           <li><a href="mailto:work.prathikproductions@gmail.com" class="hover:text-gold transition-colors">Email</a></li>
-          <li><a class="hover:text-gold transition-colors">YouTube</a></li>
+          <li><a class="hover:text-gold transition-colors"></a></li>
         </ul>
       </div>
     </div>
@@ -268,14 +291,33 @@ const services = [
 ];
 document.getElementById('services-grid').innerHTML = services.map(([i,t,d])=>`<div class="relative p-8 md:p-10 border-r border-b hairline h-full hover:bg-card/50 transition-colors reveal"><div class="service-icon">${i}</div><h3 class="mt-10 font-serif text-2xl">${t}</h3><p class="mt-3 text-sm text-muted-foreground leading-relaxed">${d}</p></div>`).join('');
 
-const events = [
-  ['photo-1493225457124-a3eb161ffa5f','BangaloreFest Live','2024','Open-air Concert','col-span-12 md:col-span-7 md:row-span-2','md:h-[760px] h-[420px]'],
-  ['photo-1519741497674-611481863552','Luxury Wedding Reception','2024','Wedding Production','col-span-12 md:col-span-5','h-[360px]'],
-  ['photo-1505236858219-8359eb29e329','Corporate Annual Night','2024','Corporate Event','col-span-12 md:col-span-5','h-[380px]'],
-  ['photo-1540039155733-5bb30b53aa14','Cultural Festival Stage','2024','Stage Production','col-span-12 md:col-span-6','h-[420px]'],
-  ['photo-1501281668745-f7f57925c3b4','Private DJ Celebration','2023','DJ Night','col-span-12 md:col-span-6','h-[420px]'],
+const workItems = [
+  {category:'events', img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1200&q=80', tag:'EVENTS', title:'Flagship Live Shows', desc:'Concert crowd flow, artist movement, staging, sponsors, permissions, and audience energy managed as one complete experience.', ghost:'EVENT', span:'col-span-12 md:col-span-7 min-h-[26rem] lg:min-h-[34rem]'},
+  {category:'events', img:'https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=900&q=80', tag:'EVENTS', title:'Corporate Nights', desc:'Premium annual days, award nights, launches, and branded gatherings with complete event direction.', ghost:'LIVE', span:'col-span-12 md:col-span-5 min-h-[26rem] lg:min-h-[34rem]'},
+  {category:'wedding', img:'photos/wedding1.PNG', tag:'WEDDING', title:'Wedding Stories', desc:'Complete wedding flow from haldi and sangeet to rituals, reception, entries, guest experience, and final send-off.', ghost:'WED', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'wedding', img:'photos/wedding2.PNG', tag:'WEDDING', title:'Ceremony Design', desc:'Decor mood, mandap moments, family entries, floral styling, artist cues, and hospitality planned together.', ghost:'RING', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'wedding', img:'photos/wedding3recption.PNG', tag:'WEDDING', title:'Reception Experience', desc:'A polished reception plan with stage, couple entry, lighting moments, music, and guest movement handled end-to-end.', ghost:'', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'fests', img:'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1000&q=80', tag:'FESTS', title:'Campus & Cultural Fests', desc:'Multi-day college and cultural festivals with stage design, artist coordination, crowd control, and production teams.', ghost:'FEST', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'fests', img:'photos/wedding4carnival.PNG', tag:'FESTS', title:'Festival Stage Nights', desc:'Youth events, cultural showcases, open-air music nights, and high-energy stage programming.', ghost:'CROWD', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'dj', img:'photos/CHANDAN SHETTY.jpeg', tag:'DJ', title:'DJ Nights & After-Parties', desc:'Dance-floor programming, club-grade sound, lighting hits, special effects, and late-night show running.', ghost:'DJ', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'dj', img:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1000&q=80', tag:'DJ', title:'Private Celebration Sets', desc:'Curated party flow for birthdays, receptions, after-parties, social nights, and premium private gatherings.', ghost:'BASS', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'prep', img:'photos/wedding5.PNG', tag:'PRODUCTION PREP', title:'Wedding Prep Rooms', desc:'Run sheets, decor checks, vendor alignment, entry timing, ceremony flow, and backstage coordination before guests arrive.', ghost:'PREP', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
+  {category:'prep', img:'photos/wedding2.PNG', tag:'PRODUCTION PREP', title:'Venue Walkthroughs', desc:'Venue mapping, stage placement, truss planning, power checks, guest routes, and final production readiness.', ghost:'PLAN', span:'col-span-12 md:col-span-6 min-h-[24rem]'},
 ];
-document.getElementById('work-grid').innerHTML = events.map(([k,t,y,tag,span,h])=>`<a class="group relative block overflow-hidden bg-card ${span} ${h} reveal"><img src="https://images.unsplash.com/${k}?w=1200&q=80" alt="${t}" class="w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"/><div class="absolute inset-0" style="background:linear-gradient(to top,#090909,rgba(9,9,9,0.3),transparent)"></div><div class="absolute inset-x-0 bottom-0 p-6 md:p-8"><div class="text-[0.65rem] uppercase tracking-[0.3em] text-gold">${tag} · ${y}</div><h3 class="mt-2 font-serif text-2xl md:text-4xl leading-tight max-w-md">${t}</h3></div></a>`).join('');
+const renderWork = category => {
+  document.getElementById('work-grid').innerHTML = workItems
+    .filter(item => item.category === category)
+    .map(({img,tag,title,desc,ghost,span})=>`<article class="work-card group ${span}"><img src="${img}" alt="${title}"/><div class="ghost-word">${ghost}</div><div class="work-card-content"><div class="text-[0.65rem] uppercase tracking-[0.3em] text-gold">${tag}</div><h3 class="mt-3 font-serif text-3xl md:text-4xl leading-tight">${title}</h3><p class="mt-4 max-w-md text-sm md:text-base text-muted-foreground leading-relaxed">${desc}</p></div></article>`)
+    .join('');
+};
+document.querySelectorAll('[data-work-filter]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('[data-work-filter]').forEach(b=>b.classList.remove('active'));
+    button.classList.add('active');
+    renderWork(button.dataset.workFilter);
+  });
+});
+renderWork('events');
 
 const artists = [
   ['Raghu Dixit','Folk Rock Icon','photos/RAGHU DIXIT.jpeg'],
